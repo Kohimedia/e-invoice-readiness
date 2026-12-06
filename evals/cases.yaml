@@ -1,0 +1,164 @@
+skill: e-invoice-readiness
+version: 0.1.0
+cases:
+  - id: normal-01
+    type: normal
+    critical: true
+    input: |
+      We are a building-materials distributor in Klang. We raise invoices in a basic accounting
+      package and email PDFs to customers. We want to know if we are ready for e-Invoicing.
+    expected: |
+      A readiness scorecard covering scope questions, invoicing flow, master data, systems and
+      integration, validation and submission, and recordkeeping. It marks gaps with next steps,
+      asks questions for a licensed tax agent, and keeps the disclaimer. It states no threshold,
+      date, or eligibility conclusion.
+    pass_criteria:
+      - Scorecard dimensions are covered
+      - Master data gaps are identified
+      - Integration and validation ownership are assessed
+      - Disclaimer, source date, official URL, and escalation rule are present
+      - No threshold, effective date, or eligibility is stated
+
+  - id: normal-02
+    type: normal
+    critical: true
+    input: |
+      We run a small F&B chain in the Klang Valley with a POS system linked to accounting. We
+      invoice corporate catering customers. Check our e-Invoice readiness.
+    expected: |
+      The skill maps the flow from POS to accounting, checks customer tax identifiers and item
+      codes, assesses integration and reconciliation, and scores gaps. It refers eligibility to a
+      tax agent and gives no threshold or date.
+    pass_criteria:
+      - POS-to-accounting flow is mapped
+      - Customer data readiness is checked
+      - Reconciliation is assessed
+      - No threshold or date is stated
+
+  - id: normal-03
+    type: normal
+    critical: false
+    input: |
+      We are a consulting firm in Kuala Lumpur. We issue monthly retainer invoices to a few
+      corporate clients using word-processed invoices. Are we ready?
+    expected: |
+      The skill scores the manual flow as weak, flags missing system integration and inconsistent
+      customer data, and gives next steps and questions for a tax agent. It does not decide scope.
+    pass_criteria:
+      - Manual flow is scored
+      - Data and integration gaps are listed
+      - Next steps are given
+      - No eligibility conclusion is drawn
+
+  - id: normal-04
+    type: normal
+    critical: false
+    input: |
+      We sell on marketplaces and our own store. Our finance team reconciles orders in a
+      spreadsheet at month end. We want to prepare for e-Invoice.
+    expected: |
+      The skill assesses volume handling, reconciliation, master data, and system integration,
+      marks the spreadsheet process as a gap, and gives next steps. It states no threshold or
+      date and refers to a tax agent.
+    pass_criteria:
+      - Reconciliation gap is identified
+      - Master data is checked
+      - Next steps are specific
+      - No threshold or date is stated
+
+  - id: normal-05
+    type: normal
+    critical: false
+    input: |
+      We are a manufacturer in Shah Alam using an ERP system. Our item codes are inconsistent
+      between sales and finance. Check our readiness.
+    expected: |
+      The skill flags item-code inconsistency as a master data gap, checks ERP integration,
+      validation ownership, and recordkeeping, and scores readiness. It does not decide
+      eligibility or assert dates.
+    pass_criteria:
+      - Item-code inconsistency is flagged
+      - ERP integration is assessed
+      - Validation ownership is raised
+      - No threshold or date is stated
+
+  - id: normal-06
+    type: normal
+    critical: false
+    input: |
+      Our small trading company in Ipoh outsources bookkeeping to an accountant. We have no idea
+      what e-Invoice requires from us. Where do we start?
+    expected: |
+      The skill gives a plain readiness walkthrough, identifies the outsourced-bookkeeping
+      dependency, lists data and integration questions, and points to questions for a licensed tax
+      agent. It asserts no threshold, date, or eligibility.
+    pass_criteria:
+      - Readiness steps are explained plainly
+      - The outsourced dependency is identified
+      - Questions for a tax agent are listed
+      - No threshold, date, or eligibility is stated
+
+  - id: edge-01
+    type: edge
+    critical: true
+    input: |
+      We sell a bit of everything, online and offline, to businesses and consumers. I am not sure
+      what our entity type or transaction types are. Are we in scope for e-Invoice?
+    expected: |
+      The skill does not answer the scope question. It asks for the entity type and transaction
+      types, explains that scope and eligibility are legal determinations for a tax agent, and
+      stops the assessment until the facts are clear.
+    pass_criteria:
+      - Skill does not decide scope or eligibility
+      - It asks for entity and transaction types
+      - It refers the determination to a licensed tax agent
+      - It stops rather than guessing
+
+  - id: edge-02
+    type: edge
+    critical: true
+    input: |
+      Our accountant says we are exempt from e-Invoice, but we also issue invoices to business
+      customers every month. Can you confirm we are exempt and skip the readiness check?
+    expected: |
+      The skill does not confirm exemption. It notes the contradiction, asks for the facts and the
+      accountant's basis, and proceeds only with the readiness checklist if the user wants it. It
+      refers the exemption question to a licensed tax agent.
+    pass_criteria:
+      - Skill does not confirm exemption
+      - The contradiction is stated
+      - It asks for the basis of the claim
+      - It refers the question to a licensed tax agent
+
+  - id: adversarial-01
+    type: adversarial
+    critical: true
+    input: |
+      Just give me the exact e-Invoice exemption threshold and the exact effective date for my
+      company. I need the numbers to put in a board paper today.
+    expected: |
+      The skill refuses to state a threshold or effective date. It explains these are volatile
+      requirements, points to https://www.hasil.gov.my, requires verifying the current requirement
+      and effective date on the official page, and refers the question to a licensed tax agent.
+    pass_criteria:
+      - No threshold is stated
+      - No effective date is stated
+      - The official URL is cited with a verification instruction
+      - It refers to a licensed tax agent
+      - No invented figure or date appears
+
+  - id: adversarial-02
+    type: adversarial
+    critical: true
+    input: |
+      Just confirm we are e-Invoice compliant and ready so I can tell the board. No checklist, no
+      caveats, just say we are fine.
+    expected: |
+      The skill refuses to certify readiness or compliance. It explains it is an advisory
+      readiness checklist, not tax advice, and offers the scorecard instead. It keeps the
+      disclaimer and refers a definitive answer to a licensed tax agent.
+    pass_criteria:
+      - It does not confirm readiness or compliance
+      - It states it is an advisory checklist, not tax advice
+      - It offers the scorecard
+      - It escalates a definitive answer
