@@ -25,14 +25,39 @@ codes, and no one owning submission. Readiness is operational.
 Trigger phrases: "are we ready for e-Invoice", "what do we need for e-Invoicing", "check our
 e-Invoice readiness".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/e-invoice-readiness` | `.claude/skills/e-invoice-readiness` |
+| OpenAI Codex | `~/.agents/skills/e-invoice-readiness` | `.agents/skills/e-invoice-readiness` |
+| OpenCode | `~/.config/opencode/skills/e-invoice-readiness` | `.opencode/skills/e-invoice-readiness` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/e-invoice-readiness.git ~/.claude/skills/e-invoice-readiness
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/e-invoice-readiness.git ~/.agents/skills/e-invoice-readiness
+```
+
+Older Codex builds read `~/.codex/skills/e-invoice-readiness` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -77,7 +102,7 @@ threshold, phase, or date.
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 5/10 cases, mean score 63.0.
+Status: passed 10/10 cases (mean score 96.2) on 2026-12-06.
 
 ## Regional notes
 
